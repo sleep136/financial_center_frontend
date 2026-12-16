@@ -76,6 +76,12 @@
           >
             报销流程查询
           </el-menu-item>
+          <el-menu-item
+              v-if="canAccess('/project_expenditure')"
+              index="/project_expenditure"
+          >
+            项目支出范围
+          </el-menu-item>
         </el-sub-menu>
 
         <!-- 学生费用查询模块 -->

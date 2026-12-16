@@ -116,6 +116,12 @@ const routes = [
         name: 'ArrearsStudents',
         component: () => import('@/components/ArrearsStudents.vue'),
         meta: { keepAlive: true, requiresAuth: true }
+    },
+    {
+        path: '/project_expenditure',
+        name: 'ProjectExpenditure',
+        component: () => import('@/components/ProjectExpenditure.vue'),
+        meta: { keepAlive: true, requiresAuth: true }
     }
 
 

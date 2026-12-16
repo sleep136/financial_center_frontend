@@ -74,7 +74,8 @@ export const useAuthStore = defineStore('auth', () => {
             '/recipe',
             '/stats',
             '/receipt_flow',
-            '/arrears_students'
+            '/arrears_students',
+            '/project_expenditure'
             // '/program_freeze',
             // '/student',
             // '/authorization',

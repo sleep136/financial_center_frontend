@@ -25,7 +25,9 @@
           <el-table-column prop="amount" label="金额"/>
           <el-table-column prop="state" label="状态" :formatter="statusFormatter"/>
         </el-table>
-
+        <div class="amount-total" v-if="reservationTableData.length > 0">
+          合计金额：<span class="amount-value">{{ reservationTotalAmount }}</span>
+        </div>
         <el-pagination
             v-if="reservationPagination.total > 0"
             size="small"
@@ -59,7 +61,9 @@
           <el-table-column prop="amount" label="金额"/>
           <el-table-column prop="type" label="劳务类型" :formatter="laborCostTypeFormatter"/>
         </el-table>
-
+        <div class="amount-total" v-if="laborTableData.length > 0">
+          合计金额：<span class="amount-value">{{ laborTotalAmount }}</span>
+        </div>
         <el-pagination
             v-if="laborPagination.total > 0"
             size="small"
@@ -77,7 +81,7 @@
 </template>
 
 <script setup lang="ts">
-import {ref, reactive, watch, onMounted} from 'vue'
+import {ref, reactive, watch, onMounted, computed} from 'vue'
 import {useRouter, useRoute} from 'vue-router'
 import {ElMessage} from 'element-plus'
 import type {AxiosResponse} from 'axios'
@@ -206,6 +210,20 @@ function handleReservationPageChange(page: number) {
   reservationPagination.currentPage = page
   fetchReservationData()
 }
+
+// 报销明细合计金额
+const reservationTotalAmount = computed(() => {
+  return reservationTableData.value
+      .reduce((sum, item) => sum + (Number(item.amount) || 0), 0)
+      .toFixed(2)
+})
+
+// 劳务明细合计金额
+const laborTotalAmount = computed(() => {
+  return laborTableData.value
+      .reduce((sum, item) => sum + (Number(item.amount) || 0), 0)
+      .toFixed(2)
+})
 
 // 劳务明细相关方法
 async function fetchLaborData() {
@@ -366,5 +384,18 @@ onMounted(() => {
   margin-top: 16px;
   display: flex;
   justify-content: center;
+}
+
+.amount-total {
+  margin-top: 12px;
+  text-align: right;
+  font-size: 14px;
+  color: #606266;
+}
+
+.amount-value {
+  font-weight: 600;
+  color: #f56c6c; /* 红色高亮，可按需调整 */
+  font-size: 16px;
 }
 </style>
